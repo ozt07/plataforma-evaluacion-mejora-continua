@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DroneWeather Colombia - Monitoreo Climático para Drones</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚁 DroneWeather Colombia</h1>
+        <p class="subtitle">Sistema de Evaluación Climática para Operaciones con Drones</p>
+        
+        <div class="search-section">
+            <input type="text" id="cityInput" placeholder="Ej: Bogotá, Medellín, Cali, Cartagena, Santa Marta..." autocomplete="off">
+            <button onclick="searchLocation()">🔍 Evaluar Ciudad</button>
+            <button onclick="getCurrentLocationWeather()" class="btn-location">📍 Mi Ubicación</button>
+        </div>
+
+        <!-- Selector de Dron -->
+        <div class="drone-selector-section">
+            <h3>🚁 Selecciona tu Dron</h3>
+            <div class="drone-grid" id="droneGrid">
+                <!-- Generado por JS -->
+            </div>
+            <div class="selected-drone-info" id="selectedDroneInfo" style="display:none;">
+                <div class="drone-specs-bar" id="droneSpecsBar"></div>
+            </div>
+        </div>
+
+        <!-- Mapa de Colombia -->
+        <div class="map-container">
+            <h3>🗺️ Mapa Climático de Colombia</h3>
+            <div id="colombiaMap" style="height: 400px; border-radius: 15px;"></div>
+            <div class="map-legend">
+                <span>🟢 Óptimo para drones (≥80%)</span>
+                <span>🟡 Condiciones aceptables (60-79%)</span>
+                <span>🔴 No recomendado (<60%)</span>
+                <span>⚪ Sin datos</span>
+            </div>
+            <p class="map-note">💡 Haz clic en cualquier ciudad del mapa para ver su clima y evaluación</p>
+        </div>
+
+        <!-- Tarjeta de clima principal -->
+        <div class="weather-card" id="weatherCard">
+            <div class="location-info">
+                <h2 id="cityName">Bogotá, Colombia</h2>
+                <div id="localTime" class="time">--:--:--</div>
+            </div>
+            
+            <div class="weather-info">
+                <div class="temperature" id="temperature">--°C</div>
+                <div class="weather-desc" id="weatherDesc">Cargando información...</div>
+                
+                <!-- Sección de evaluación para drones -->
+                <div class="drone-assessment" id="droneAssessment">
+                    <h3>✈️ Evaluación para Drones</h3>
+                    <div class="assessment-result">
+                        <div class="score-circle" id="scoreCircle">
+                            <span id="scoreValue">--</span>
+                            <span>%</span>
+                        </div>
+                        <div class="assessment-details">
+                            <p id="assessmentStatus">Evaluando condiciones...</p>
+                            <p id="assessmentRecommendation"></p>
+                        </div>
+                    </div>
+                    <div class="warning-flags" id="warningFlags"></div>
+
+                    <!-- Panel de compatibilidad con el dron seleccionado -->
+                    <div class="drone-compat-panel" id="droneCompatPanel" style="display:none;">
+                        <h4 id="droneCompatTitle">📋 Análisis para tu dron</h4>
+                        <div id="droneCompatBody"></div>
+                    </div>
+
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail">
+                        <span>💧 Humedad</span>
+                        <span id="humidity">--%</span>
+                    </div>
+                    <div class="detail">
+                        <span>🌬️ Viento</span>
+                        <span id="windSpeed">-- km/h</span>
+                    </div>
+                    <div class="detail">
+                        <span>📊 Presión</span>
+                        <span id="pressure">-- hPa</span>
+                    </div>
+                    <div class="detail">
+                        <span>☁️ Nubosidad</span>
+                        <span id="clouds">--%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🌡️ Datos en tiempo real | 🚁 Evaluación según estándares de seguridad para drones</p>
+            <p class="credits">Datos: OpenWeatherMap | Mapas: OpenStreetMap | Sistema DroneWeather Colombia</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
